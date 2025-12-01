@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Environment
+.env
+*.Zone.Identifier
+
+# Output data (keep structure, ignore files)
+data/output/*.json
+data/output/*.xml
+
+# Agent Results & Reports
+data/agent_results/*.json
+data/agent_results/*.pkl
+data/agent_results/tensorboard/
+
+# Temporary files
+data/temp/*.json
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archived documentation
+.archived_docs/
+
+# Node modules (if any)
+node_modules/
+package-lock.json
+
+# Prompts directory
+prompts/

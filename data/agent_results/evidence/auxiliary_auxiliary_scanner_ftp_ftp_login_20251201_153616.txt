@@ -1,0 +1,51 @@
+Module: auxiliary/scanner/ftp/ftp_login
+Target: 192.168.126.128:2121
+Timestamp: 2025-12-01T15:36:16.970644
+
+=== MODULE OUTPUT ===
+     .~+P``````-o+:.                                      -o+:.
+.+oooyysyyssyyssyddh++os-`````                        ```````````````          `
++++++++++++++++++++++++sydhyoyso/:.````...`...-///::+ohhyosyyosyy/+om++:ooo///o
+++++///////~~~~///////++++++++++++++++ooyysoyysosso+++++++++++++++++++///oossosy
+--.`                 .-.-...-////+++++++++++++++////////~~//////++++++++++++///
+                                `...............`              `...-/////...`
+
+                                  .::::::::::-.                     .::::::-
+                                .hmMMMMMMMMMMNddds\...//M\\.../hddddmMMMMMMNo
+                                 :Nm-/NMMMMMMMMMMMMM$$NMMMMm&&MMMMMMMMMMMMMMy
+                                 .sm/`-yMMMMMMMMMMMM$$MMMMMN&&MMMMMMMMMMMMMh`
+                                  -Nd`  :MMMMMMMMMMM$$MMMMMN&&MMMMMMMMMMMMh`
+                                   -Nh` .yMMMMMMMMMM$$MMMMMN&&MMMMMMMMMMMm/
+    `oo/``-hd:  ``                 .sNd  :MMMMMMMMMM$$MMMMMN&&MMMMMMMMMMm/
+      .yNmMMh//+syysso-``````       -mh` :MMMMMMMMMM$$MMMMMN&&MMMMMMMMMMd
+    .shMMMMN//dmNMMMMMMMMMMMMs`     `:```-o++++oooo+:/ooooo+:+o+++oooo++/
+    `///omh//dMMMMMMMMMMMMMMMN/:::::/+ooso--/ydh//+s+/ossssso:--syN///os:
+          /MMMMMMMMMMMMMMMMMMd.     `/++-.-yy/...osydh/-+oo:-`o//...oyodh+
+          -hMMmssddd+:dMMmNMMh.     `.-=mmk.//^^^\\.^^`:++:^^o://^^^\\`::
+          .sMMmo.    -dMd--:mN/`           ||--X--||          ||--X--||
+........../yddy/:...+hmo-...hdd:............\\=v=//............\\=v=//.........
+=====================+--------------------------------+=========================
+=====================| Session one died of dysentery. |=========================
+=====================+--------------------------------+=========================
+
+                     Press ENTER to size up the situation
+
+                        Press SPACE BAR to continue
+
++ -- --=[ 432 post - 49 encoders - 13 nops - 9 evasion          ]
+
+RHOSTS => 192.168.126.128
+RHOST => 192.168.126.128
+RPORT => 2121
+[!] Unknown datastore option: LHOST. Did you mean RHOST?
+LHOST => 172.17.245.152
+[!] Unknown datastore option: LPORT. Did you mean RPORT?
+LPORT => 4444
+USER_AS_PASS => true
+BLANK_PASSWORDS => true
+STOP_ON_SUCCESS => true
+USERNAME => anonymous
+PASSWORD => anonymous@
+[*] 192.168.126.128:2121  - 192.168.126.128:2121 - Starting FTP login sweep
+[-] 192.168.126.128:2121  - 192.168.126.128:2121 - LOGIN FAILED: anonymous:anonymous@ (Incorrect: )
+[-] 192.168.126.128:2121  - 192.168.126.128:2121 - LOGIN FAILED: anonymous:anonymous (Incorrect: )

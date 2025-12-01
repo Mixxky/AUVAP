@@ -1,0 +1,522 @@
+modules:
+  vsftpd 2.3.4:
+    module: exploit/unix/ftp/vsftpd_234_backdoor
+    cve: CVE-2011-2523
+    ports:
+    - 21
+    reliability: excellent
+    source: manual
+    payloads:
+    - cmd/unix/interact
+    note: vsftpd 2.3.4 backdoor - opens shell on port 6200
+  ccproxy-ftp:
+    module: auxiliary/scanner/ftp/ftp_login
+    ports:
+    - 2121
+    reliability: good
+    source: manual
+  metasploitable root shell:
+    module: exploit/multi/handler
+    ports:
+    - 1524
+    reliability: excellent
+    source: manual
+    note: Ingreslock backdoor - direct shell connection
+    options:
+      PAYLOAD: generic/shell_bind_tcp
+      RPORT: 1524
+    direct_connect: true
+  ingreslock:
+    module: exploit/multi/handler
+    ports:
+    - 1524
+    reliability: excellent
+    source: manual
+    options:
+      PAYLOAD: generic/shell_bind_tcp
+      RPORT: 1524
+    direct_connect: true
+  samba 3.0.20:
+    module: exploit/multi/samba/usermap_script
+    cve: CVE-2007-2447
+    ports:
+    - 139
+    - 445
+    reliability: excellent
+    source: manual
+  samba smbd 3.0.20-debian:
+    module: exploit/multi/samba/usermap_script
+    cve: CVE-2007-2447
+    ports:
+    - 139
+    - 445
+    reliability: excellent
+    source: manual
+  netbios-ssn 3.0.20-debian:
+    module: exploit/multi/samba/usermap_script
+    cve: CVE-2007-2447
+    ports:
+    - 139
+    - 445
+    reliability: excellent
+    source: manual
+  unrealircd 3.2.8.1:
+    module: exploit/unix/irc/unreal_ircd_3281_backdoor
+    cve: CVE-2010-2075
+    ports:
+    - 6667
+    reliability: excellent
+    source: manual
+  unrealircd:
+    module: exploit/unix/irc/unreal_ircd_3281_backdoor
+    cve: CVE-2010-2075
+    ports:
+    - 6667
+    reliability: excellent
+    source: manual
+    note: Version-less mapping for when nmap doesn't detect version
+  distcc:
+    module: exploit/unix/misc/distcc_exec
+    cve: CVE-2004-2687
+    ports:
+    - 3632
+    reliability: excellent
+    source: manual
+  postgresql:
+    module: auxiliary/scanner/postgres/postgres_login
+    ports:
+    - 5432
+    reliability: good
+    source: manual
+    options:
+      USERNAME: postgres
+      PASSWORD: postgres
+    chain_to: exploit/linux/postgres/postgres_payload
+    note: Scanner first, then chain to payload exploit with fallback enumeration
+  proftpd 1.3.1:
+    module: exploit/unix/ftp/proftpd_133c_backdoor
+    cve: CVE-2010-4221
+    ports:
+    - 21
+    reliability: excellent
+    source: manual
+  tomcat:
+    module: exploit/multi/http/tomcat_mgr_upload
+    cve: CVE-2009-3843
+    ports:
+    - 8180
+    - 8080
+    reliability: excellent
+    source: manual
+    options:
+      HttpUsername: tomcat
+      HttpPassword: tomcat
+      TARGETURI: /manager
+    note: Alias for unknown service on port 8180 - Tomcat with default creds
+  apache tomcat:
+    module: exploit/multi/http/tomcat_mgr_upload
+    cve: CVE-2009-3843
+    ports:
+    - 8180
+    - 8080
+    reliability: excellent
+    source: manual
+    options:
+      HttpUsername: tomcat
+      HttpPassword: tomcat
+      TARGETURI: /manager
+    note: Deploys WAR shell - uses default tomcat:tomcat creds
+  apache tomcat/coyote jsp engine 1.1:
+    module: exploit/multi/http/tomcat_mgr_upload
+    ports:
+    - 8180
+    reliability: excellent
+    source: manual
+    options:
+      HttpUsername: tomcat
+      HttpPassword: tomcat
+      TARGETURI: /manager
+  rpcbind:
+    module: auxiliary/scanner/misc/sunrpc_portmapper
+    ports:
+    - 111
+    reliability: good
+    source: manual
+  nfs:
+    module: auxiliary/scanner/nfs/nfsmount
+    ports:
+    - 2049
+    reliability: good
+    source: manual
+    note: Enumerate NFS exports, then mount and extract SSH keys for shell access
+    chain_action: nfs_ssh_key_extraction
+  gnu classpath grmiregistry:
+    module: auxiliary/gather/java_rmi_registry
+    ports:
+    - 1099
+    reliability: good
+    source: manual
+    options:
+      RPORT: 1099
+    chain_to: exploit/multi/misc/java_rmi_server
+    note: Scanner first to enumerate, then try exploit (often fails in NAT environments)
+  netkit-rsh rexecd:
+    module: exploit/unix/rservices/rexec_login
+    ports:
+    - 512
+    reliability: excellent
+    source: manual
+    options:
+      USERNAME: msfadmin
+      PASSWORD: msfadmin
+      FROMUSER: msfadmin
+    note: rexec exploit - direct shell access
+    fallback_module: auxiliary/scanner/rservices/rexec_login
+    fallback_options:
+      CreateSession: true
+  openssh 4.7p1 debian 8ubuntu1:
+    module: auxiliary/scanner/ssh/ssh_login
+    ports:
+    - 22
+    reliability: good
+    source: manual
+    options:
+      USERNAME: msfadmin
+      PASSWORD: msfadmin
+      CreateSession: true
+    note: SSH login with session creation - gets shell on success
+  postfix smtpd:
+    module: auxiliary/scanner/smtp/smtp_enum
+    ports:
+    - 25
+    reliability: good
+    source: manual
+  isc bind 9.4.2:
+    module: auxiliary/dos/dns/bind_tkey
+    ports:
+    - 53
+    reliability: good
+    source: manual
+  x11:
+    module: auxiliary/scanner/x11/open_x11
+    ports:
+    - 6000
+    reliability: good
+    source: manual
+    note: Open X11 display - can inject keyboard commands for shell
+    chain_action: x11_keyboard_injection
+  mysql 5.0.51a-3ubuntu5:
+    module: auxiliary/scanner/mysql/mysql_login
+    ports:
+    - 3306
+    reliability: good
+    source: manual
+    options:
+      USERNAME: root
+      PASSWORD: ''
+    note: MySQL login scanner - chains to UDF exploit if creds work
+    chain_to: exploit/multi/mysql/mysql_udf_payload
+  telnet:
+    module: auxiliary/scanner/telnet/telnet_login
+    ports:
+    - 23
+    reliability: excellent
+    source: manual
+    options:
+      USERNAME: msfadmin
+      PASSWORD: msfadmin
+      CreateSession: true
+    note: Telnet login with session creation - gets shell on success
+  linux telnetd:
+    module: auxiliary/scanner/telnet/telnet_login
+    ports:
+    - 23
+    reliability: excellent
+    source: manual
+    note: Linux telnetd variation
+  login:
+    module: exploit/unix/rservices/rlogin_root
+    ports:
+    - 513
+    reliability: excellent
+    source: manual
+    options:
+      RHOST: TARGET_IP
+      FROMUSER: root
+      TERM: xterm
+    note: rlogin as root - direct shell access
+    fallback_module: auxiliary/scanner/rservices/rlogin_login
+    fallback_options:
+      CreateSession: true
+  netkit rshd:
+    module: exploit/unix/rservices/rsh_root
+    ports:
+    - 514
+    reliability: excellent
+    source: manual
+    options:
+      RHOST: TARGET_IP
+      FROMUSER: root
+    note: rsh as root - direct shell access
+    fallback_module: auxiliary/scanner/rservices/rsh_login
+    fallback_options:
+      CreateSession: true
+  nfs 2-4:
+    module: auxiliary/scanner/nfs/nfsmount
+    ports:
+    - 2049
+    reliability: good
+    source: manual
+  apache jserv:
+    module: auxiliary/admin/http/tomcat_ghostcat
+    ports:
+    - 8009
+    reliability: good
+    source: manual
+    note: AJP protocol - Ghostcat CVE-2020-1938, reads WEB-INF files then chains to
+      Tomcat upload
+    options:
+      AJP_PORT: 8009
+      TARGETURI: /WEB-INF/web.xml
+    chain_to: exploit/multi/http/tomcat_mgr_upload
+  ajp13:
+    module: auxiliary/admin/http/tomcat_ghostcat
+    cve: CVE-2020-1938
+    ports:
+    - 8009
+    reliability: good
+    source: manual
+    note: Ghostcat file read vulnerability - can leak tomcat-users.xml credentials
+    options:
+      AJP_PORT: 8009
+      TARGETURI: /WEB-INF/web.xml
+    chain_to: exploit/multi/http/tomcat_mgr_upload
+  rpcbind 2:
+    module: auxiliary/scanner/misc/sunrpc_portmapper
+    ports:
+    - 111
+    reliability: good
+    source: manual
+  postgresql db 8.3.0 - 8.3.7:
+    module: auxiliary/scanner/postgres/postgres_login
+    ports:
+    - 5432
+    reliability: good
+    source: manual
+    options:
+      USERNAME: postgres
+      PASSWORD: postgres
+    chain_to: exploit/linux/postgres/postgres_payload
+    note: Scanner first with fallback to enumeration
+  apache httpd 2.2.8:
+    module: exploit/multi/http/php_cgi_arg_injection
+    ports:
+    - 80
+    reliability: good
+    source: manual
+  port_8180_unknown:
+    module: exploit/multi/http/tomcat_mgr_upload
+    ports:
+    - 8180
+    reliability: good
+    source: manual
+    options:
+      HttpUsername: tomcat
+      HttpPassword: tomcat
+      TARGETURI: /manager
+    note: Fallback for unknown service on port 8180 (usually Tomcat)
+  vnc:
+    module: auxiliary/scanner/vnc/vnc_login
+    ports:
+    - 5900
+    reliability: good
+    source: manual
+    chain_to: exploit/multi/vnc/vnc_keyboard_exec
+    note: Try default password, then chain to keyboard exec for shell
+auto_discovered:
+  unrealircd:
+    module: exploit/unix/irc/unreal_ircd_3281_backdoor
+    discovered_date: '2025-11-24T05:37:54.889776'
+    success_count: 33
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  apache httpd 2.2.8:
+    module: exploit/multi/http/php_cgi_arg_injection
+    discovered_date: '2025-11-24T15:19:40.953176'
+    success_count: 28
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  samba smbd 3.0.20-debian:
+    module: exploit/multi/samba/usermap_script
+    discovered_date: '2025-11-24T15:27:22.482156'
+    success_count: 28
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  samba smbd 3.x - 4.x:
+    module: exploit/multi/samba/usermap_script
+    discovered_date: '2025-11-24T15:36:54.534508'
+    success_count: 24
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  postfix smtpd:
+    module: auxiliary/scanner/smtp/smtp_enum
+    discovered_date: '2025-11-24T15:11:13.907128'
+    success_count: 26
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  nfs:
+    module: auxiliary/scanner/nfs/nfsmount
+    discovered_date: '2025-11-24T15:11:42.737322'
+    success_count: 28
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  netkit-rsh rexecd:
+    module: exploit/unix/rservices/rexec
+    discovered_date: '2025-11-24T15:27:50.481904'
+    success_count: 27
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  login:
+    module: exploit/unix/rservices/rlogin_root
+    discovered_date: '2025-11-24T15:28:04.443627'
+    success_count: 27
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  netkit rshd:
+    module: exploit/unix/rservices/rsh_root
+    discovered_date: '2025-11-24T15:28:33.451078'
+    success_count: 26
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  ccproxy-ftp:
+    module: auxiliary/scanner/ftp/ftp_login
+    discovered_date: '2025-11-24T15:28:37.306254'
+    success_count: 27
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  vnc:
+    module: exploit/multi/vnc/vnc_keyboard_exec
+    discovered_date: '2025-11-24T15:36:58.407498'
+    success_count: 24
+    fail_count: 0
+    reliability: excellent
+    chain_from: auxiliary/scanner/vnc/vnc_login
+    confidence: 0.0
+  gnu classpath grmiregistry:
+    module: exploit/multi/misc/java_rmi_server
+    discovered_date: '2025-11-24T15:37:29.110363'
+    success_count: 18
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  mysql 5.0.51a-3ubuntu5-alt:
+    module: auxiliary/scanner/mysql/mysql_login
+    discovered_date: '2025-11-24T15:38:38.490398'
+    success_count: 6
+    fail_count: 0
+    reliability: good
+    chain_to: exploit/multi/mysql/mysql_udf_payload
+    confidence: 0.0
+  rpcbind:
+    module: auxiliary/scanner/misc/sunrpc_portmapper
+    discovered_date: '2025-11-24T15:38:53.513436'
+    success_count: 24
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  x11:
+    module: auxiliary/scanner/x11/open_x11
+    discovered_date: '2025-11-24T15:39:07.503228'
+    success_count: 24
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+    notes: Open X11 allows keylogging/screenshot, but no direct shell exploit
+  metasploitable root shell:
+    module: exploit/multi/handler
+    discovered_date: '2025-11-24T15:39:46.769542'
+    success_count: 23
+    fail_count: 0
+    reliability: excellent
+    direct_connect: true
+    confidence: 0.0
+  linux telnetd:
+    module: exploit/multi/handler
+    discovered_date: '2025-11-24T15:42:15.456742'
+    success_count: 24
+    fail_count: 0
+    reliability: excellent
+    direct_connect: true
+    notes: 'Try default creds: msfadmin:msfadmin, root:root'
+    confidence: 0.0
+  isc bind 9.4.2:
+    module: auxiliary/dos/dns/bind_tkey
+    discovered_date: '2025-11-26T01:58:20.281077'
+    success_count: 4
+    fail_count: 0
+    reliability: testing
+    notes: DoS module, no shell
+    confidence: 0.0
+  apache jserv:
+    module: auxiliary/admin/http/tomcat_ghostcat
+    discovered_date: '2025-11-26T02:15:03.708895'
+    success_count: 18
+    fail_count: 0
+    reliability: excellent
+    notes: CVE-2020-1938 file read, can leak credentials for further exploitation
+    confidence: 0.0
+  apache tomcat/coyote jsp engine 1.1:
+    module: exploit/multi/http/tomcat_mgr_upload
+    discovered_date: '2025-11-26T02:25:53.659176'
+    success_count: 8
+    fail_count: 0
+    reliability: good
+    default_options:
+      HttpUsername: tomcat
+      HttpPassword: tomcat
+    confidence: 0.0
+  openssh 4.7p1 debian 8ubuntu1:
+    module: auxiliary/scanner/ssh/ssh_login
+    discovered_date: '2025-11-28T23:54:45.674454'
+    success_count: 22
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  vsftpd 2.3.4:
+    module: exploit/unix/ftp/vsftpd_234_backdoor
+    discovered_date: '2025-11-29T04:43:21.068105'
+    success_count: 17
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  mysql 5.0.51a-3ubuntu5:
+    module: auxiliary/scanner/mysql/mysql_login
+    discovered_date: '2025-11-29T16:12:49.194954'
+    success_count: 15
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  postgresql db 8.3.0 - 8.3.7:
+    module: auxiliary/scanner/postgres/postgres_login
+    discovered_date: '2025-11-29T17:59:34.741982'
+    success_count: 17
+    fail_count: 0
+    reliability: excellent
+    confidence: 0.0
+  unknown:
+    module: exploit/multi/http/tomcat_mgr_upload
+    discovered_date: '2025-11-29T18:40:45.586844'
+    success_count: 4
+    fail_count: 0
+    reliability: testing
+    confidence: 0.0

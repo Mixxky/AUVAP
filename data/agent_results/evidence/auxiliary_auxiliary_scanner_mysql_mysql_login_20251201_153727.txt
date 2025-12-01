@@ -1,0 +1,45 @@
+Module: auxiliary/scanner/mysql/mysql_login
+Target: 192.168.126.128:3306
+Timestamp: 2025-12-01T15:37:27.096008
+
+=== MODULE OUTPUT ===
+MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+MMMMMMMMMMM                MMMMMMMMMM
+MMMN$                           vMMMM
+MMMNl  MMMMM             MMMMM  JMMMM
+MMMNl  MMMMMMMN       NMMMMMMM  JMMMM
+MMMNl  MMMMMMMMMNmmmNMMMMMMMMM  JMMMM
+MMMNI  MMMMMMMMMMMMMMMMMMMMMMM  jMMMM
+MMMNI  MMMMMMMMMMMMMMMMMMMMMMM  jMMMM
+MMMNI  MMMMM   MMMMMMM   MMMMM  jMMMM
+MMMNI  MMMMM   MMMMMMM   MMMMM  jMMMM
+MMMNI  MMMNM   MMMMMMM   MMMMM  jMMMM
+MMMNI  WMMMM   MMMMMMM   MMMM#  JMMMM
+MMMMR  ?MMNM             MMMMM .dMMMM
+MMMMNm `?MMM             MMMM` dMMMMM
+MMMMMMN  ?MM             MM?  NMMMMMN
+MMMMMMMMNe                 JMMMMMNMMM
+MMMMMMMMMMNm,            eMMMMMNMMNMM
+MMMMNNMNMMMMMNx        MMMMMMNMMNMMNM
+MMMMMMMMNMMNMMMMm+..+MMNMMNMNMMNMMNMM
+        https://metasploit.com
+
++ -- --=[ 432 post - 49 encoders - 13 nops - 9 evasion          ]
+
+RHOSTS => 192.168.126.128
+RHOST => 192.168.126.128
+RPORT => 3306
+[!] Unknown datastore option: LHOST. Did you mean RHOST?
+LHOST => 172.17.245.152
+[!] Unknown datastore option: LPORT. Did you mean RPORT?
+LPORT => 4444
+USERNAME => root
+PASSWORD => 
+[+] 192.168.126.128:3306  - 192.168.126.128:3306 - Found remote MySQL version 5.0.51a
+[-] 192.168.126.128:3306  - 192.168.126.128:3306 - LOGIN FAILED: root: (Unable to Connect: invalid packet: scramble_length(0) != length of scramble(21))
+[*] 192.168.126.128:3306  - Scanned 1 of 1 hosts (100% complete)
+[*] 192.168.126.128:3306  - Bruteforce completed, 0 credentials were successful.
+[*] 192.168.126.128:3306  - You can open an MySQL session with these credentials and CreateSession set to true
+[-] Auxiliary failed: NoMethodError undefined method 'name' for an instance of String
+[-] Call stack:
+[-]   /opt/metasploit-framework/embedded/framework/lib/msf/core/module/failure.rb:56:in 'Msf::Module::Failure#report_failure'
